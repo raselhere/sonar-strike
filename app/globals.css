@@ -1,0 +1,350 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ocean: var(--ocean);
+  --color-ocean-deep: var(--ocean-deep);
+  --color-grid: var(--grid-line);
+  --color-grid-strong: var(--grid-line-strong);
+  --color-hit: var(--hit);
+  --color-miss: var(--miss);
+  --color-sunk: var(--sunk);
+
+  --font-sans: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-chakra), var(--font-jetbrains), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --animate-sweep: radar-sweep 11s linear infinite;
+  --animate-ping-ring: sonar-ring 1.6s cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+  --animate-hit-pop: hit-pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-pending-pulse: pending-pulse 1s ease-in-out infinite;
+  --animate-rise: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-blink: blink 1.2s steps(2, start) infinite;
+  --animate-scan: scan-y 1.6s ease-in-out infinite;
+  --animate-bubble: float-up 2.8s ease-out forwards;
+}
+
+/* ---------- Theme 1: Submarine Radar (default) ---------- */
+:root,
+[data-theme='radar'] {
+  color-scheme: dark;
+
+  --radius: 0.5rem;
+  --background: oklch(0.135 0.028 258);
+  --foreground: oklch(0.93 0.02 165);
+  --card: oklch(0.175 0.032 256);
+  --card-foreground: oklch(0.93 0.02 165);
+  --popover: oklch(0.185 0.032 256);
+  --popover-foreground: oklch(0.93 0.02 165);
+  --primary: oklch(0.84 0.19 155);
+  --primary-foreground: oklch(0.14 0.03 258);
+  --secondary: oklch(0.235 0.035 252);
+  --secondary-foreground: oklch(0.9 0.02 165);
+  --muted: oklch(0.215 0.03 254);
+  --muted-foreground: oklch(0.68 0.035 175);
+  --accent: oklch(0.255 0.045 248);
+  --accent-foreground: oklch(0.94 0.02 165);
+  --destructive: oklch(0.67 0.22 28);
+  --border: oklch(0.3 0.045 248);
+  --input: oklch(0.32 0.045 248);
+  --ring: oklch(0.84 0.19 155);
+
+  --ocean: oklch(0.19 0.038 252);
+  --ocean-deep: oklch(0.165 0.034 254);
+  --grid-line: oklch(0.84 0.19 155 / 24%);
+  --grid-line-strong: oklch(0.84 0.19 155 / 55%);
+  --hit: oklch(0.76 0.2 50);
+  --hit-core: oklch(0.97 0.14 85);
+  --miss: oklch(0.74 0.1 215);
+  --sunk: oklch(0.62 0.2 25);
+
+  --ship-fill: oklch(0.72 0.13 172);
+  --ship-shade: oklch(0.58 0.11 175);
+  --ship-detail: oklch(0.15 0.035 220);
+  --ship-wreck-fill: oklch(0.36 0.05 40);
+  --ship-wreck-detail: oklch(0.68 0.14 40);
+
+  --sweep: oklch(0.84 0.19 155 / 22%);
+  --vignette: oklch(0.05 0.02 258 / 60%);
+  --glow-primary: oklch(0.84 0.19 155 / 45%);
+  --glow-hit: oklch(0.76 0.2 50 / 70%);
+  --text-glow: 0 0 24px oklch(0.84 0.19 155 / 45%);
+  --backdrop-glow: oklch(0.84 0.19 155 / 9%);
+  --hairline: oklch(0.84 0.19 155 / 5%);
+  --panel-glow: inset 0 1px 0 oklch(0.84 0.19 155 / 8%);
+}
+
+/* ---------- Theme 2: Arctic Tactical ---------- */
+[data-theme='arctic'] {
+  color-scheme: light;
+
+  --background: oklch(0.955 0.014 230);
+  --foreground: oklch(0.28 0.05 252);
+  --card: oklch(0.995 0.004 220);
+  --card-foreground: oklch(0.28 0.05 252);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.28 0.05 252);
+  --primary: oklch(0.45 0.12 248);
+  --primary-foreground: oklch(0.985 0.004 220);
+  --secondary: oklch(0.91 0.022 230);
+  --secondary-foreground: oklch(0.3 0.05 252);
+  --muted: oklch(0.92 0.018 230);
+  --muted-foreground: oklch(0.5 0.04 242);
+  --accent: oklch(0.9 0.03 222);
+  --accent-foreground: oklch(0.3 0.05 252);
+  --destructive: oklch(0.58 0.21 26);
+  --border: oklch(0.83 0.03 230);
+  --input: oklch(0.8 0.032 230);
+  --ring: oklch(0.45 0.12 248);
+
+  --ocean: oklch(0.925 0.03 228);
+  --ocean-deep: oklch(0.895 0.034 228);
+  --grid-line: oklch(0.55 0.07 240 / 32%);
+  --grid-line-strong: oklch(0.42 0.09 245 / 60%);
+  --hit: oklch(0.64 0.21 27);
+  --hit-core: oklch(0.82 0.16 55);
+  --miss: oklch(0.6 0.12 220);
+  --sunk: oklch(0.52 0.19 25);
+
+  --ship-fill: oklch(0.43 0.085 248);
+  --ship-shade: oklch(0.34 0.07 250);
+  --ship-detail: oklch(0.93 0.015 220);
+  --ship-wreck-fill: oklch(0.64 0.035 235);
+  --ship-wreck-detail: oklch(0.36 0.04 235);
+
+  --sweep: oklch(0.45 0.12 248 / 14%);
+  --vignette: oklch(0.55 0.05 235 / 16%);
+  --glow-primary: transparent;
+  --glow-hit: oklch(0.64 0.21 27 / 25%);
+  --text-glow: 0 0 0 transparent;
+  --backdrop-glow: oklch(0.5 0.1 240 / 10%);
+  --hairline: oklch(0.3 0.06 245 / 5%);
+  --panel-glow: inset 0 1px 0 oklch(1 0 0 / 70%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply bg-background;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .app-backdrop {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -10%, var(--backdrop-glow), transparent 65%),
+      linear-gradient(var(--hairline) 1px, transparent 1px),
+      linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+    background-size:
+      auto,
+      44px 44px,
+      44px 44px;
+    background-position:
+      center top,
+      -1px -1px,
+      -1px -1px;
+  }
+
+  .text-glow {
+    text-shadow: var(--text-glow);
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--panel-glow);
+  }
+
+  .radar-sweep {
+    background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, var(--sweep) 360deg);
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 97%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side, #000 97%, transparent 100%);
+    will-change: transform;
+  }
+
+  .scope-vignette {
+    background: radial-gradient(ellipse at center, transparent 52%, var(--vignette) 100%);
+  }
+
+  .stagger-in > * {
+    animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .stagger-in > *:nth-child(1) {
+    animation-delay: 0.04s;
+  }
+  .stagger-in > *:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .stagger-in > *:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .stagger-in > *:nth-child(4) {
+    animation-delay: 0.22s;
+  }
+  .stagger-in > *:nth-child(5) {
+    animation-delay: 0.28s;
+  }
+  .stagger-in > *:nth-child(6) {
+    animation-delay: 0.34s;
+  }
+  .stagger-in > *:nth-child(7) {
+    animation-delay: 0.4s;
+  }
+  .stagger-in > *:nth-child(8) {
+    animation-delay: 0.46s;
+  }
+}
+
+/* Radar-only overlays disappear in the arctic chart theme */
+[data-theme='arctic'] .radar-only {
+  display: none;
+}
+
+@keyframes radar-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sonar-ring {
+  0% {
+    transform: scale(0.22);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes hit-pop {
+  0% {
+    transform: scale(0.3) rotate(-16deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.16) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pending-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes scan-y {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .radar-sweep {
+    animation: none !important;
+  }
+}
